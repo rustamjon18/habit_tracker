@@ -1,0 +1,15 @@
+# build results
+*.exe
+*.o
+smallwins_web
+smallwins_console
+
+# your personal data (created when you run the program)
+habits.json
+habits.json.bak
+uploads/*
+!uploads/.gitkeep
+
+# editors
+.vscode/
+.idea/

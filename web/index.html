@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- AI assistance: written with the help of Claude (Anthropic). Author: Rustamjon Qosimjonov. (page generated with AI, not assessed) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmallWins</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌅%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">🌅</span><span class="brand-name">SmallWins</span></div>
+    <nav class="tabs">
+      <button class="tab active" id="tab-habits" data-tab="habits">Habits</button>
+      <button class="tab" id="tab-rewards" data-tab="rewards">Rewards</button>
+    </nav>
+    <div class="top-actions">
+      <div class="coin-chip" title="Your coins"><span>🪙</span><span id="top-coins">0</span></div>
+      <button class="icon-btn" id="mute" title="Sound on/off" aria-label="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= habits page ================= -->
+    <section id="view-habits" class="view">
+      <div class="greeting"><span id="greet">Hello</span> · <span id="date-line"></span></div>
+
+      <div class="hero">
+        <div class="level-badge"><span class="level-label">LEVEL</span><span id="lvl-num">1</span></div>
+        <div class="hero-main">
+          <div class="hero-title" id="lvl-title">Beginner</div>
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+          <div class="xp-line"><span><b id="xp-now">0</b><span id="xp-goal"></span></span><span id="xp-left"></span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-icon"><span class="flame silver">🔥</span></div>
+          <div><div class="stat-num" id="silver">0</div><div class="stat-label">Silver streak</div><div class="stat-sub">Best <span id="best-silver">0</span> · any habit</div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon"><span class="flame golden">🔥</span></div>
+          <div><div class="stat-num" id="golden">0</div><div class="stat-label">Golden streak</div><div class="stat-sub">Best <span id="best-golden">0</span> · all habits</div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🪙</div>
+          <div><div class="stat-num" id="coins">0</div><div class="stat-label">Coins</div><div class="stat-sub">Spend them in Rewards</div></div>
+        </div>
+        <div class="stat">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"></circle><circle class="ring-fg" id="ring-fg" cx="32" cy="32" r="26"></circle></svg>
+            <div class="ring-text" id="ring-text">–</div>
+          </div>
+          <div><div class="stat-num" id="today-line">–</div><div class="stat-label">Today</div><div class="stat-sub" id="today-sub"></div></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Your habits</h2><p class="muted small">Complete them to earn XP and coins. Tap a habit to edit it.</p></div>
+        <button class="btn-primary" id="add-habit">+ New habit</button>
+      </div>
+      <div id="habit-list" class="habit-list"></div>
+    </section>
+
+    <!-- ================= rewards page ================= -->
+    <section id="view-rewards" class="view" hidden>
+      <div class="section-head" style="margin-top: 8px">
+        <div><h2>Reward shop</h2><p class="muted small">You decide what you deserve and how much it costs.</p></div>
+        <button class="btn-primary" id="add-reward">+ New reward</button>
+      </div>
+      <div class="balance-card">🪙 <b id="shop-coins">0</b> coins to spend</div>
+      <div id="reward-list" class="reward-grid"></div>
+    </section>
+  </main>
+
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+
+  <!-- ================= level-up page ================= -->
+  <section id="levelup" class="levelup" hidden>
+    <div class="lu-glow"></div>
+    <div class="lu-card">
+      <div class="lu-crest">🏅</div>
+      <div class="lu-kicker">Congratulations</div>
+      <div class="lu-level">Level <span id="lu-num">2</span></div>
+      <div class="lu-rule"></div>
+      <div class="lu-title" id="lu-title">Starter</div>
+      <p class="lu-message" id="lu-message"></p>
+      <button class="btn-gold" id="lu-back">Back to main menu</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
